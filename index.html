@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI FAQ Chatbot</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff;
+}
+#chat {
+  height: 85vh;
+  overflow-y: auto;
+  padding: 15px;
+}
+.message {
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 22px;
+  max-width: 75%;
+  font-size: 18px;
+}
+.bot {
+  background: #edf0f7;
+  color: #111;
+}
+.user {
+  background: #5145e5;
+  color: white;
+  margin-left: auto;
+}
+.bottom {
+  display: flex;
+  padding: 12px;
+  border-top: 1px solid #ddd;
+  gap: 10px;
+}
+input {
+  flex: 1;
+  padding: 18px;
+  font-size: 17px;
+  border: 2px solid orange;
+  border-radius: 15px;
+}
+button {
+  background: #5145e5;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 15px 25px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+
+<div id="chat">
+  <div class="message bot">
+    Hi! Welcome to AI FAQ Chatbot. How can I help you today? 😊
+  </div>
+</div>
+
+<div class="bottom">
+  <input id="question" placeholder="Type your question...">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+const faqs = [
+  {
+    keywords: ["track", "order", "tracking"],
+    answer: "To track your order, go to My Orders and click Track Order."
+  },
+  {
+    keywords: ["return", "product"],
+    answer: "You can return products within 30 days."
+  },
+  {
+    keywords: ["refund", "money"],
+    answer: "Refunds usually take 5-7 business days."
+  },
+  {
+    keywords: ["payment", "pay", "upi"],
+    answer: "We accept cards, PayPal, UPI and cash on delivery."
+  },
+  {
+    keywords: ["shipping", "delivery"],
+    answer: "Standard shipping takes 3-7 business days."
+  }
+];
+
+function addMessage(message, type) {
+  const chat = document.getElementById("chat");
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = message;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById("question");
+  const question = input.value.trim().toLowerCase();
+
+  if (!question) return;
+
+  addMessage(input.value, "user");
+  input.value = "";
+
+  let bestAnswer = "Sorry! I don't know the answer. Please try another question.";
+
+  if (["hi", "hello", "hey"].includes(question)) {
+    bestAnswer = "Hello! Welcome to AI FAQ Chatbot! 😊";
+  } else {
+    for (const faq of faqs) {
+      if (faq.keywords.some(word => question.includes(word))) {
+        bestAnswer = faq.answer;
+        break;
+      }
+    }
+  }
+
+  setTimeout(() => addMessage(bestAnswer, "bot"), 400);
+}
+
+document.getElementById("question").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
